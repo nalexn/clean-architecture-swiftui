@@ -25,7 +25,7 @@ extension AppEnvironment {
     var rootView: some View {
         VStack {
             if isRunningTests {
-                Text("Running unit tests")
+                Text(Constants.LocalizedStrings.runningTests)
             } else {
                 CountriesList()
                     .modifier(RootViewAppearance())
@@ -33,7 +33,7 @@ extension AppEnvironment {
                     .attachEnvironmentOverrides(onChange: onChangeHandler)
                     .inject(diContainer)
                 if modelContainer.isStub {
-                    Text("⚠️ There is an issue with local database")
+                    Text(Constants.LocalizedStrings.databaseIssue)
                         .font(.caption2)
                 }
             }

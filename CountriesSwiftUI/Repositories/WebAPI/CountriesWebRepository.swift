@@ -17,10 +17,12 @@ struct RealCountriesWebRepository: CountriesWebRepository {
 
     let session: URLSession
     let baseURL: String
+    let configuration: APIConfiguration
 
-    init(session: URLSession) {
+    init(session: URLSession, configuration: APIConfiguration = .current) {
         self.session = session
-        self.baseURL = "https://restcountries.com/v2"
+        self.configuration = configuration
+        self.baseURL = configuration.baseURL
     }
 
     func countries() async throws -> [ApiModel.Country] {
@@ -49,7 +51,7 @@ extension RealCountriesWebRepository.API: APICall {
     var path: String {
         switch self {
         case .allCountries:
-            return "/all?fields=name,translations,population,flag,alpha3Code"
+            return "/all?fields=" + Constants.API.allCountriesFields
         case let .countryDetails(countryName):
             let encodedName = countryName.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
             return "/name/\(encodedName ?? countryName)"

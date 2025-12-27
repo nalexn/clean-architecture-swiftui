@@ -25,11 +25,25 @@ enum Loadable<T> {
         default: return nil
         }
     }
+
     var error: Error? {
         switch self {
         case let .failed(error): return error
         default: return nil
         }
+    }
+
+    var isLoading: Bool {
+        if case .isLoading = self { return true }
+        return false
+    }
+
+    var hasValue: Bool {
+        return value != nil
+    }
+
+    var hasError: Bool {
+        return error != nil
     }
 }
 

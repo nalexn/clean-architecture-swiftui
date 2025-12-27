@@ -81,7 +81,7 @@ private extension CountryDetails {
                 .progressViewStyle(CircularProgressViewStyle())
             Button(action: {
                 self.details.cancelLoading()
-            }, label: { Text("Cancel loading") })
+            }, label: { Text(Constants.LocalizedStrings.cancelLoading) })
         }
     }
     
@@ -120,7 +120,7 @@ private extension CountryDetails {
         HStack {
             Spacer()
             ImageView(imageURL: url)
-                .frame(width: 120, height: 80)
+                .frame(width: Constants.UI.flagImageWidth, height: Constants.UI.flagImageHeight)
                 .onTapGesture {
                     self.showCountryDetailsSheet()
                 }
@@ -129,15 +129,15 @@ private extension CountryDetails {
     }
     
     func basicInfoSectionView(countryDetails: DBModel.CountryDetails) -> some View {
-        Section(header: Text("Basic Info")) {
-            DetailRow(leftLabel: Text(country.alpha3Code), rightLabel: "Code")
-            DetailRow(leftLabel: Text("\(country.population)"), rightLabel: "Population")
-            DetailRow(leftLabel: Text("\(countryDetails.capital)"), rightLabel: "Capital")
+        Section(header: Text(Constants.LocalizedStrings.basicInfo)) {
+            DetailRow(leftLabel: Text(country.alpha3Code), rightLabel: Constants.LocalizedStrings.code)
+            DetailRow(leftLabel: Text("\(country.population)"), rightLabel: Constants.LocalizedStrings.population)
+            DetailRow(leftLabel: Text("\(countryDetails.capital)"), rightLabel: Constants.LocalizedStrings.capital)
         }
     }
     
     func currenciesSectionView(currencies: [DBModel.Currency]) -> some View {
-        Section(header: Text("Currencies")) {
+        Section(header: Text(Constants.LocalizedStrings.currencies)) {
             ForEach(currencies) { currency in
                 DetailRow(leftLabel: Text(currency.title), rightLabel: Text(currency.code))
             }
@@ -145,7 +145,7 @@ private extension CountryDetails {
     }
     
     func neighborsSectionView(neighbors: [DBModel.Country]) -> some View {
-        Section(header: Text("Neighboring countries")) {
+        Section(header: Text(Constants.LocalizedStrings.neighboringCountries)) {
             ForEach(neighbors) { country in
                 NavigationLink(destination: self.neighbourDetailsView(country: country)) {
                     DetailRow(leftLabel: Text(country.name(locale: self.locale)), rightLabel: "")

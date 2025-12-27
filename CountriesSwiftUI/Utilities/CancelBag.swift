@@ -26,10 +26,8 @@ final class CancelBag {
 }
 
 extension Cancellable {
-    
+
     func store(in cancelBag: CancelBag) {
         cancelBag.subscriptions.append(self)
     }
 }
-
-extension Task: @retroactive Cancellable { }

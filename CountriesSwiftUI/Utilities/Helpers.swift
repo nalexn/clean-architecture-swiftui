@@ -43,6 +43,24 @@ extension Result {
         case .failure: return false
         }
     }
+
+    var isFailure: Bool {
+        return !isSuccess
+    }
+
+    var value: Success? {
+        switch self {
+        case .success(let value): return value
+        case .failure: return nil
+        }
+    }
+
+    var error: Failure? {
+        switch self {
+        case .success: return nil
+        case .failure(let error): return error
+        }
+    }
 }
 
 // MARK: - View Inspection helper

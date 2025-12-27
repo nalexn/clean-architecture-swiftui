@@ -43,7 +43,7 @@ struct CountriesList: View {
                         }
                     }, sort: \DBModel.Country.name)
                 })
-                .navigationTitle("Countries")
+                .navigationTitle(Constants.LocalizedStrings.countries)
         }
         .modifier(LocaleReader(container: localeContainer))
         .onReceive(routingUpdate) { self.routingState = $0 }
@@ -67,7 +67,7 @@ struct CountriesList: View {
 
     @ViewBuilder private var permissionsButton: some View {
         if canRequestPushPermission {
-            Button(action: requestPushPermission, label: { Text("Allow Push") })
+            Button(action: requestPushPermission, label: { Text(Constants.LocalizedStrings.allowPush) })
         }
     }
 }
@@ -103,7 +103,7 @@ private extension CountriesList {
     @ViewBuilder
     func loadedView() -> some View {
         if countries.isEmpty && !searchText.isEmpty {
-            Text("No matches found")
+            Text(Constants.LocalizedStrings.noMatchesFound)
                 .font(.footnote)
         }
         List(countries, id: \.alpha3Code) { country in

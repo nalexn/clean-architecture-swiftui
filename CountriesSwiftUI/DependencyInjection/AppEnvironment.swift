@@ -58,10 +58,10 @@ extension AppEnvironment {
 
     private static func configuredURLSession() -> URLSession {
         let configuration = URLSessionConfiguration.default
-        configuration.timeoutIntervalForRequest = 60
-        configuration.timeoutIntervalForResource = 120
+        configuration.timeoutIntervalForRequest = Constants.Network.timeoutInterval
+        configuration.timeoutIntervalForResource = Constants.Network.resourceTimeout
         configuration.waitsForConnectivity = true
-        configuration.httpMaximumConnectionsPerHost = 5
+        configuration.httpMaximumConnectionsPerHost = Constants.Network.maxConnectionsPerHost
         configuration.requestCachePolicy = .returnCacheDataElseLoad
         configuration.urlCache = .shared
         return URLSession(configuration: configuration)
